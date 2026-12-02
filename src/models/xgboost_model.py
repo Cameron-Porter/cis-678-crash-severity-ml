@@ -234,7 +234,7 @@ def save_xgboost_results(root, inputs, models, results):
         source_hashes={
             p.relative_to(root).as_posix(): sha256(p)
             for p in (
-                root / "src/models/xgboost.py",
+                root / "src/models/xgboost_model.py",
                 root / "src/models/data.py",
                 root / "src/evaluation/evaluate.py"
             )
