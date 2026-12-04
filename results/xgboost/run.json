@@ -69,7 +69,7 @@
       "max_cat_threshold": null,
       "max_cat_to_onehot": null,
       "max_delta_step": null,
-      "max_depth": 9,
+      "max_depth": 6,
       "max_leaves": null,
       "min_child_weight": null,
       "missing": NaN,
@@ -111,7 +111,7 @@
       "max_cat_threshold": null,
       "max_cat_to_onehot": null,
       "max_delta_step": null,
-      "max_depth": 9,
+      "max_depth": 6,
       "max_leaves": null,
       "min_child_weight": null,
       "missing": NaN,
@@ -133,8 +133,8 @@
     }
   },
   "prediction_hashes": {
-    "data/processed/predictions/xgboost/core_validation.csv": "c992d842dcc744ded5d0a6176d3d7bf8850209ee5ab1d8ca27b4cd445063b0ee",
-    "data/processed/predictions/xgboost/expanded_validation.csv": "afa0fce3cb94d10de68d773ae0856d737c813d76217dfc67b8c9507d4c2bc0ec"
+    "data/processed/predictions/xgboost/core_validation.csv": "4d3f910cb3b10a822a8afa5c2936f4a33c94280d2b8020dfe5d95269bdfc0399",
+    "data/processed/predictions/xgboost/expanded_validation.csv": "92e7526a1923ad9f6c73ab3bcedb68e103ec0cbc55afd5bedc30487724f50d23"
   },
   "sample_weight": null,
   "source_hashes": {
