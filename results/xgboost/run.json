@@ -1,0 +1,154 @@
+{
+  "evaluation_year": 2023,
+  "exclusions": {
+    "core": {
+      "train": {
+        "eligible_rows": 142702,
+        "excluded_unknown": 20198,
+        "input_rows": 162900
+      },
+      "validation": {
+        "eligible_rows": 42156,
+        "excluded_unknown": 7947,
+        "input_rows": 50103
+      }
+    },
+    "expanded": {
+      "train": {
+        "eligible_rows": 142702,
+        "excluded_unknown": 20198,
+        "input_rows": 162900
+      },
+      "validation": {
+        "eligible_rows": 42156,
+        "excluded_unknown": 7947,
+        "input_rows": 50103
+      }
+    }
+  },
+  "feature_metadata_sha256": {
+    "core": "a23d7bea8231dcb0cb5509dff4d8aeeb89da5a06d9797557ed24622eaafb8b43",
+    "expanded": "359083f88edf7863ae0cbf6d76c76aa3bdece5a3126d62dd6a22e5f1b943f35f"
+  },
+  "fit_years": [
+    2020,
+    2021,
+    2022
+  ],
+  "label_encoding": {
+    "high": 2,
+    "low": 0,
+    "moderate": 1
+  },
+  "labels": [
+    "low",
+    "moderate",
+    "high"
+  ],
+  "model": "XGBClassifier",
+  "parameters": {
+    "core": {
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 1.0,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": "mlogloss",
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.1,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 6,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": NaN,
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "num_parallel_tree": null,
+      "objective": "multi:softprob",
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": 1.0,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null
+    },
+    "expanded": {
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 1.0,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": "mlogloss",
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.1,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 6,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": NaN,
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "num_parallel_tree": null,
+      "objective": "multi:softprob",
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": 1.0,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null
+    }
+  },
+  "prediction_hashes": {
+    "data/processed/predictions/xgboost/core_validation.csv": "4d3f910cb3b10a822a8afa5c2936f4a33c94280d2b8020dfe5d95269bdfc0399",
+    "data/processed/predictions/xgboost/expanded_validation.csv": "92e7526a1923ad9f6c73ab3bcedb68e103ec0cbc55afd5bedc30487724f50d23"
+  },
+  "sample_weight": null,
+  "source_hashes": {
+    "src/evaluation/evaluate.py": "b51900cd6c30d9709d8735e4bfed7d6ff105c7e6b217b4475d2ebcfea3697a73",
+    "src/models/data.py": "6e5400245fce531c4b7bcaa0ba96c0ef3166de7396e16efdf9584ba090c89ab7",
+    "src/models/xgboost_model.py": "deb19dafd5ff96e7c9164b0d75aa5761b579be4a1f30ec7d4992adfb658e8647"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "python": "3.12.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "zero_division": 0
+}
