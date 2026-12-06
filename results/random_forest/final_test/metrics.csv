@@ -1,0 +1,3 @@
+accuracy,macro_f1,high_severity_recall,configuration,model_id,train_rows,test_rows,n_estimators
+0.6079843082958348,0.35335012174698527,0.07091875474563401,core,random_forest,184858,43335,100
+0.6437521633783316,0.36122129173088996,0.05709946848899013,expanded,random_forest,184858,43335,100

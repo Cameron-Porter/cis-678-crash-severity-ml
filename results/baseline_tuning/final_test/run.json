@@ -1,0 +1,20 @@
+{
+  "evaluation_year": 2024,
+  "fit_years": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "selected_models": {
+    "core": {
+      "C": 0.01,
+      "class_weight": "balanced"
+    },
+    "expanded": {
+      "C": 1.0,
+      "class_weight": "balanced"
+    }
+  },
+  "selection_rule": "Highest validation macro-F1; exact ties use smaller C, then unweighted, then core."
+}

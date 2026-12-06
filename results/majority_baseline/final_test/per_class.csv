@@ -1,0 +1,7 @@
+configuration,label,precision,recall,f1,support
+core,low,0.0,0.0,0.0,8558
+core,moderate,0.6505595938617745,1.0,0.7882897367427685,28192
+core,high,0.0,0.0,0.0,6585
+expanded,low,0.0,0.0,0.0,8558
+expanded,moderate,0.6505595938617745,1.0,0.7882897367427685,28192
+expanded,high,0.0,0.0,0.0,6585

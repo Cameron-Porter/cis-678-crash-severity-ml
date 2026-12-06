@@ -71,6 +71,55 @@ def fit_xgboost_models(inputs, *, parameters=None):
 
     return models
 
+def fit_final_xgboost_models(inputs):
+    models = {}
+    for configuration, item in inputs.items():
+        X_development = item["X_development"]
+        y_development = item["y_development"]
+        if X_development.shape[0] != len(y_development) or len(y_development) == 0:
+            raise ValueError("Invalid development data or row alignment")
+        if set(y_development) != set(LABELS):
+            raise ValueError("Training requires all three severity classes")
+        label_to_int = {
+            "low": 0,
+            "moderate": 1,
+            "high": 2
+        }
+        y_numeric = np.array([
+            label_to_int[label] for label in y_development
+        ])
+        model = XGBClassifier(**PARAMETERS)
+        model.fit(X_development, y_numeric)
+        models[configuration] = model
+    return models
+
+def fit_final_tuned_xgboost_models(inputs, tuning):
+    _, best_models = tuning
+    models = {}
+    label_to_int = {
+        "low": 0,
+        "moderate": 1,
+        "high": 2
+    }
+    for configuration, item in inputs.items():
+        if configuration not in best_models:
+            raise ValueError(
+                f"No tuned XGBoost model found for {configuration}"
+            )
+        X_development = item["X_development"]
+        y_development = item["y_development"]
+        if X_development.shape[0] != len(y_development) or len(y_development) == 0:
+            raise ValueError("Invalid development data or row alignment")
+        if set(y_development) != set(LABELS):
+            raise ValueError("Training requires all three severity classes")
+        y_numeric = np.array([
+            label_to_int[label] for label in y_development
+        ])
+        selected_parameters = best_models[configuration].get_params()
+        model = XGBClassifier(**selected_parameters)
+        model.fit(X_development, y_numeric)
+        models[configuration] = model
+    return models
 
 def evaluate_xgboost_models(inputs, models):
     results = {}
@@ -129,6 +178,59 @@ def evaluate_xgboost_models(inputs, models):
 
     return results
 
+def evaluate_final_xgboost_models(inputs, models):
+    results = {}
+
+    int_to_label = {
+        0: "low",
+        1: "moderate",
+        2: "high"
+    }
+
+    for configuration, model in models.items():
+        item = inputs[configuration]
+        X_test = item["X_test"]
+        y_test = item["y_test"]
+        numeric_predictions = model.predict(X_test).astype(int)
+        predictions = np.array([int_to_label[value] for value in numeric_predictions])
+        metrics, per_class, confusion = evaluate_predictions(y_test, predictions)
+        output = pd.DataFrame({"y_true": y_test, "y_pred": predictions})
+        probabilities = model.predict_proba(X_test)
+        for numeric_label, label in int_to_label.items():
+            class_index = list(model.classes_).index(numeric_label)
+            output[f"p_{label}"] = probabilities[:, class_index]
+        metrics.update(
+            configuration=configuration,
+            model_id="xgboost",
+            train_rows=item["development_rows"],
+            test_rows=item["test_rows"],
+            n_estimators=model.n_estimators,
+            max_depth=model.max_depth,
+            learning_rate=model.learning_rate
+        )
+        results[configuration] = dict(
+            metrics=metrics,
+            per_class=per_class,
+            confusion=confusion,
+            predictions=output
+        )
+    return results
+
+def evaluate_final_tuned_xgboost_models(inputs, models):
+    results = evaluate_final_xgboost_models(inputs, models)
+    for configuration, result in results.items():
+        model = models[configuration]
+        parameters = model.get_params()
+        result["metrics"].update(
+            model_id="tuned_xgboost",
+            max_depth=parameters.get("max_depth"),
+            learning_rate=parameters.get("learning_rate"),
+            n_estimators=parameters.get("n_estimators"),
+            subsample=parameters.get("subsample"),
+            colsample_bytree=parameters.get("colsample_bytree"),
+            min_child_weight=parameters.get("min_child_weight")
+        )
+    return results
 
 def save_xgboost_results(root, inputs, models, results):
     root = Path(root)
@@ -246,6 +348,68 @@ def save_xgboost_results(root, inputs, models, results):
         encoding="utf8"
     )
 
+def save_final_xgboost_results(root, inputs, models, results, *, tuned=False):
+    root = Path(root)
+    destination = "tuned_final_test" if tuned else "final_test"
+    report = root / "results/xgboost" / destination
+    local = root / "data/processed/predictions/xgboost" / destination
+    pipelines = {}
+    for configuration, model in models.items():
+        preprocessor = inputs[configuration]["preprocessor"]
+        pipelines[configuration] = Pipeline([
+            ("preprocess", preprocessor),
+            ("model", model)
+        ])
+    report.mkdir(parents=True, exist_ok=True)
+    local.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([r["metrics"] for r in results.values()]).to_csv(report / "metrics.csv", index=False, lineterminator="\n")
+    for name in ("per_class", "confusion"):
+        pd.concat([r[name].assign(configuration=c) for c, r in results.items()],ignore_index=True).to_csv(report / f"{name}.csv", index=False, lineterminator="\n")
+    hashes = {}
+    for configuration, result in results.items():
+        path = local / f"{configuration}_test.csv"
+        result["predictions"].to_csv(path, index=False, lineterminator="\n")
+        hashes[path.relative_to(root).as_posix()] = sha256(path)
+        joblib.dump(pipelines[configuration], local / f"{configuration}_pipeline.joblib")
+    run = dict(
+        model="XGBClassifier",
+        parameters={
+            c: m.get_params()
+            for c, m in models.items()
+        },
+        versions=dict(
+            python=platform.python_version(),
+            sklearn=sklearn.__version__,
+            numpy=np.__version__,
+            pandas=pd.__version__,
+            scipy=scipy.__version__,
+            xgboost=xgboost.__version__
+        ),
+        model_variant="tuned" if tuned else "untuned",
+        labels=list(LABELS),
+        zero_division=0,
+        fit_years=[2020, 2021, 2022, 2023],
+        evaluation_year=2024,
+        test_exclusions={
+            c: i["test_exclusions"]
+            for c, i in inputs.items()
+        },
+        prediction_hashes=hashes,
+        source_hashes={
+            p.relative_to(root).as_posix(): sha256(p)
+            for p in (
+                root / "src/models/xgboost_model.py",
+                root / "src/evaluation/evaluate.py",
+                root / "src/evaluation/testing_models.py",
+                root / "src/features/preprocessing.py"
+            )
+        }
+    )
+
+    (report / "run.json").write_text(
+        json.dumps(run, indent=2, sort_keys=True) + "\n",
+        encoding="utf8"
+    )
 
 def tune_xgboost(inputs):
 

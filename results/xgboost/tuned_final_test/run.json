@@ -1,0 +1,133 @@
+{
+  "evaluation_year": 2024,
+  "fit_years": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "labels": [
+    "low",
+    "moderate",
+    "high"
+  ],
+  "model": "XGBClassifier",
+  "model_variant": "tuned",
+  "parameters": {
+    "core": {
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 1.0,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": "mlogloss",
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.1,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 9,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": NaN,
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "num_parallel_tree": null,
+      "objective": "multi:softprob",
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": 1.0,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null
+    },
+    "expanded": {
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 1.0,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": "mlogloss",
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.1,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 9,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": NaN,
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "num_parallel_tree": null,
+      "objective": "multi:softprob",
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": 1.0,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null
+    }
+  },
+  "prediction_hashes": {
+    "data/processed/predictions/xgboost/tuned_final_test/core_test.csv": "042c436d22ff80fc03d3d2cdec32e84026ce30b07344ff11a1184c53862b1dc8",
+    "data/processed/predictions/xgboost/tuned_final_test/expanded_test.csv": "1b32d4aa7eec5f21886f5632dd111c840465f1de265527609ed45b129fd7b8f5"
+  },
+  "source_hashes": {
+    "src/evaluation/evaluate.py": "b51900cd6c30d9709d8735e4bfed7d6ff105c7e6b217b4475d2ebcfea3697a73",
+    "src/evaluation/testing_models.py": "e52f581949f5e2b7f51059d684e4c6dac641365c50d8efbe78a5a7bdb5e6eca3",
+    "src/features/preprocessing.py": "ca53aa966712a1e13bcfbfd6d54351ba687c4cc02e615f93331e2273768d508c",
+    "src/models/xgboost_model.py": "470be462d0fc951ec250bdf559c7ac289cfc8410dd11debc7e33de7f018c4f4c"
+  },
+  "test_exclusions": {
+    "core": {
+      "eligible_rows": 43335,
+      "excluded_unknown": 8323,
+      "input_rows": 51658
+    },
+    "expanded": {
+      "eligible_rows": 43335,
+      "excluded_unknown": 8323,
+      "input_rows": 51658
+    }
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "python": "3.12.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "zero_division": 0
+}

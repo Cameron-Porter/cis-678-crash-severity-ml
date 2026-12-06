@@ -1,0 +1,3 @@
+accuracy,macro_f1,high_severity_recall,configuration,model_id,train_rows,test_rows,n_estimators,max_depth,min_samples_split,min_samples_leaf,max_features,class_weight
+0.5197184723664474,0.4098025544981481,0.24768413059984815,core,tuned_random_forest,184858,43335,100,,2,1,sqrt,balanced
+0.5686858197761625,0.4631313412084587,0.25785876993166285,expanded,tuned_random_forest,184858,43335,100,,2,1,sqrt,balanced

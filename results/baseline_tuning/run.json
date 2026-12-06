@@ -27,8 +27,8 @@
     }
   },
   "feature_metadata_sha256": {
-    "core": "557b533b7a739efdbb6e4f5833249a238f1f62bbbdeec5b3e1ca3d2d82c1096c",
-    "expanded": "050cd9e961c29608aa7af4c2668ddfa53d47dab64b1877b737bb6d583a48d7d3"
+    "core": "a23d7bea8231dcb0cb5509dff4d8aeeb89da5a06d9797557ed24622eaafb8b43",
+    "expanded": "359083f88edf7863ae0cbf6d76c76aa3bdece5a3126d62dd6a22e5f1b943f35f"
   },
   "fit_years": [
     2020,
@@ -76,8 +76,8 @@
     }
   },
   "prediction_hashes": {
-    "data/processed/predictions/baseline_tuning/core_validation.csv": "ab2360f85f54441ec9dd4e0e4712bfaab6d8639b20e2086561d4c5f4d6baceeb",
-    "data/processed/predictions/baseline_tuning/expanded_validation.csv": "48d5fd781fc7088fe0f896cee378b8827d4c281b7f884bbcb814ce24370b318a"
+    "data/processed/predictions/baseline_tuning/core_validation.csv": "af35bf285d13e72ea7cfa812f7b83bb91c254e3b824ee9c6bb5972d5a60bab03",
+    "data/processed/predictions/baseline_tuning/expanded_validation.csv": "ada111ea34d033c27be4170ae54466727e891ffff1c5b9a08bac6e956d9070ff"
   },
   "sample_weight": null,
   "search": {
@@ -107,16 +107,16 @@
     }
   },
   "source_hashes": {
-    "src/evaluation/evaluate.py": "c02e94439b75a1435ba40d90c399e3a17cd1e710f3326b19187479577441de17",
-    "src/models/data.py": "dbd50587005efe55d0f0810623ab874f38bd31d0f126fc8eec69fe132b570706",
-    "src/models/logistic_regression.py": "932db952e91d9eabace66c0d9312007e3518b21401237da28358f67727240941",
-    "src/models/majority_baseline.py": "d42ed5051635c59f7705cd923cb092840773d712a9ce1378d9d4560e677f1aa9",
-    "src/models/tune_baselines.py": "341d70494e363b9e8370d05a0beac725b1b3afc70ffcef5f8a109e93b0c1cb98"
+    "src/evaluation/evaluate.py": "b51900cd6c30d9709d8735e4bfed7d6ff105c7e6b217b4475d2ebcfea3697a73",
+    "src/models/data.py": "6e5400245fce531c4b7bcaa0ba96c0ef3166de7396e16efdf9584ba090c89ab7",
+    "src/models/logistic_regression.py": "4ad30e336dd3395e36f6e92e2f864958a6221bf16d5aed90c17cd69ca680f8bc",
+    "src/models/majority_baseline.py": "c63be2640571999250b148dcca4a4fc681d2c1f1ec770dc0330e34d9c564e218",
+    "src/models/tune_baselines.py": "f9a782192cca62dd9fc6f70544cfd732b9e71e2b9669cefc0da4ef38f6c61bca"
   },
   "versions": {
-    "numpy": "2.5.3",
-    "pandas": "3.0.6",
-    "python": "3.14.5",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "python": "3.12.4",
     "scipy": "1.18.1",
     "sklearn": "1.9.1"
   },

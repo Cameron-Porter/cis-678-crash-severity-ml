@@ -23,6 +23,20 @@ def fit_baselines(inputs):
         models[configuration] = DummyClassifier(strategy='most_frequent').fit(matrix, rows.SEVERITY)
     return models
 
+def fit_final_baselines(inputs):
+    models = {}
+    for configuration, item in inputs.items():
+        X_development = item['X_development']
+        y_development = item['y_development']
+        if X_development.shape[0] != len(y_development) or len(y_development) == 0:
+            raise ValueError('Invalid development data or row alignment')
+        if not set(y_development).issubset(LABELS):
+            raise ValueError('Development data contains unknown severity labels')
+        model = DummyClassifier(strategy='most_frequent')
+        model.fit(X_development, y_development)
+        models[configuration] = model
+    return models
+
 
 def evaluate_baselines(inputs, models):
     results = {}
@@ -42,6 +56,17 @@ def evaluate_baselines(inputs, models):
                                    'confusion': confusion, 'predictions': output}
     return results
 
+def evaluate_final_baselines(inputs, models):
+    results = {}
+    for configuration, model in models.items():
+        item = inputs[configuration]
+        predictions = model.predict(item['X_test'])
+        metrics, per_class, confusion = evaluate_predictions(item['y_test'], predictions)
+        output = pd.DataFrame({'y_true': item['y_test'], 'y_pred': predictions})
+        metrics.update(configuration=configuration, train_rows=item['development_rows'], test_rows=item['test_rows'], predicted_class=str(model.classes_[model.class_prior_.argmax()]))
+        results[configuration] = {'metrics': metrics, 'per_class': per_class,
+                                  'confusion': confusion,'predictions': output}
+    return results
 
 def save_baseline_results(root, inputs, results):
     root = Path(root)
@@ -67,3 +92,54 @@ def save_baseline_results(root, inputs, results):
            'source_hashes': {p.relative_to(root).as_posix(): sha256(p) for p in (
                root / 'src/models/majority_baseline.py', root / 'src/models/data.py', root / 'src/evaluation/evaluate.py')}}
     (report / 'run.json').write_text(json.dumps(run, indent=2, sort_keys=True)+'\n', encoding='utf8')
+
+def save_final_baseline_results(root, inputs, models, results):
+    root = Path(root)
+    results_dir = root / 'results' / 'majority_baseline' / 'final_test'
+    predictions_dir = (root / 'data' / 'processed' / 'predictions' / 'majority_baseline' / 'final_test')
+    results_dir.mkdir(parents=True, exist_ok=True)
+    predictions_dir.mkdir(parents=True, exist_ok=True)
+    metrics = []
+    per_class = []
+    confusion = []
+    for configuration, result in results.items():
+        metrics.append(result['metrics'])
+        class_results = result['per_class'].copy()
+        class_results.insert(0, 'configuration', configuration)
+        per_class.append(class_results)
+        confusion_results = result['confusion'].copy()
+        confusion_results.insert(0, 'configuration', configuration)
+        confusion.append(confusion_results)
+        result['predictions'].to_csv(
+            predictions_dir / f'{configuration}_test.csv',
+            index=False
+        )
+
+    pd.DataFrame(metrics).to_csv(results_dir / 'metrics.csv', index=False)
+    pd.concat(per_class, ignore_index=True).to_csv(results_dir / 'per_class.csv', index=False)
+    pd.concat(confusion, ignore_index=True).to_csv(results_dir / 'confusion.csv', index=False)
+
+    run_metadata = {
+        'model': 'DummyClassifier',
+        'strategy': 'most_frequent',
+        'labels': list(LABELS),
+        'fit_years': [2020, 2021, 2022, 2023],
+        'evaluation_year': 2024,
+        'sklearn_version': sklearn.__version__,
+        'configurations': {}
+    }
+
+    for configuration, item in inputs.items():
+        model = models[configuration]
+
+        run_metadata['configurations'][configuration] = {
+            'development_rows': item['development_rows'],
+            'test_rows': item['test_rows'],
+            'predicted_class': str(
+                model.classes_[model.class_prior_.argmax()]
+            ),
+            'test_exclusions': item.get('test_exclusions', {})
+        }
+
+    with open(results_dir / 'run.json', 'w') as file:
+        json.dump(run_metadata, file, indent=4, default=str)

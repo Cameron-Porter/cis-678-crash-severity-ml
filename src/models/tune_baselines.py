@@ -4,8 +4,8 @@ from pathlib import Path
 import pandas as pd
 
 from src.data.preprocess import sha256
-from src.models.logistic_regression import fit_logistic_models, evaluate_logistic_models, save_logistic_results
-from src.models.majority_baseline import fit_baselines, evaluate_baselines
+from src.models.logistic_regression import fit_logistic_models, evaluate_logistic_models, save_logistic_results, fit_final_logistic_models, evaluate_final_logistic_models, save_final_logistic_results
+from src.models.majority_baseline import fit_baselines, evaluate_baselines, fit_final_baselines, evaluate_final_baselines, save_final_baseline_results
 
 C_VALUES = (0.01, 0.1, 1.0, 10.0, 100.0)
 CLASS_WEIGHTS = (None, 'balanced')
@@ -46,6 +46,41 @@ def tune_baselines(inputs):
                 confusion=pd.concat(confusion, ignore_index=True), models=best_models,
                 results=best_results, winner=ranked.iloc[0].to_dict(), comparison=comparison)
 
+def fit_final_tuned_models(inputs, tuning):
+    models = {}
+    for configuration, result in tuning['results'].items():
+        metrics = result['metrics']
+        C = float(metrics['C'])
+        weight = metrics['class_weight']
+        if weight == 'unweighted':
+            weight = None
+        fitted = fit_final_logistic_models({configuration: inputs[configuration]},C=C,class_weight=weight)
+        models[configuration] = fitted[configuration]
+    return models
+
+def evaluate_final_tuned_models(inputs, models):
+    results = {}
+
+    for configuration, model in models.items():
+        evaluated = evaluate_final_logistic_models({configuration: inputs[configuration]}, {configuration: model})
+        result = evaluated[configuration]
+        parameters = model.get_params()
+        result['metrics'].update(C=parameters['C'], class_weight=parameters['class_weight'] or 'unweighted', model_id='tuned_logistic_regression')
+        results[configuration] = result
+
+    majority_models = fit_final_baselines(inputs)
+    majority = evaluate_final_baselines(inputs, majority_models)
+    for configuration, result in majority.items():
+        result['metrics']['model_id'] = 'majority'
+    comparison = pd.concat([pd.DataFrame([r['metrics'] for r in majority.values()]), pd.DataFrame([r['metrics'] for r in results.values()])], ignore_index=True)
+    return dict(
+        models=models,
+        results=results,
+        majority_models=majority_models,
+        majority_results=majority,
+        comparison=comparison
+    )
+
 
 def save_tuning_results(root, inputs, tuning):
     root = Path(root)
@@ -61,3 +96,29 @@ def save_tuning_results(root, inputs, tuning):
     for relative in ('src/models/tune_baselines.py', 'src/models/majority_baseline.py'):
         run['source_hashes'][relative] = sha256(root / relative)
     path.write_text(json.dumps(run, indent=2, sort_keys=True)+'\n', encoding='utf8')
+
+def save_final_tuning_results(root, inputs, final):
+    root = Path(root)
+    save_final_logistic_results(root, inputs, final['models'], final['results'])
+    save_final_baseline_results(root, inputs, final['majority_models'], final['majority_results'])
+    report = root / 'results/baseline_tuning/final_test'
+    report.mkdir(parents=True, exist_ok=True)
+    final['comparison'].to_csv(report / 'comparison.csv', index=False, lineterminator='\n')
+
+    run = {
+        'fit_years': [2020, 2021, 2022, 2023],
+        'evaluation_year': 2024,
+        'selection_rule': SELECTION_RULE,
+        'selected_models': {
+            configuration: {
+                'C': float(result['metrics']['C']),
+                'class_weight': result['metrics']['class_weight']
+            }
+            for configuration, result in final['results'].items()
+        }
+    }
+
+    (report / 'run.json').write_text(
+        json.dumps(run, indent=2, sort_keys=True) + '\n',
+        encoding='utf8'
+    )

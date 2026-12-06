@@ -1,0 +1,39 @@
+{
+    "model": "DummyClassifier",
+    "strategy": "most_frequent",
+    "labels": [
+        "low",
+        "moderate",
+        "high"
+    ],
+    "fit_years": [
+        2020,
+        2021,
+        2022,
+        2023
+    ],
+    "evaluation_year": 2024,
+    "sklearn_version": "1.9.1",
+    "configurations": {
+        "core": {
+            "development_rows": 184858,
+            "test_rows": 43335,
+            "predicted_class": "moderate",
+            "test_exclusions": {
+                "input_rows": 51658,
+                "excluded_unknown": 8323,
+                "eligible_rows": 43335
+            }
+        },
+        "expanded": {
+            "development_rows": 184858,
+            "test_rows": 43335,
+            "predicted_class": "moderate",
+            "test_exclusions": {
+                "input_rows": 51658,
+                "excluded_unknown": 8323,
+                "eligible_rows": 43335
+            }
+        }
+    }
+}
