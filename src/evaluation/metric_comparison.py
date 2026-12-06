@@ -3,7 +3,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parents[2]
-file_path1 = root / 'src' / 'evaluation' / 'all_metrics_table.png'
+file_path1 = root / 'src' / 'evaluation' / 'all_metrics_validation.png'
 
 #Grabs all metrics
 baseline_metrics = pd.read_csv(root / 'results' / 'baseline_handoff' / 'metrics.csv')
@@ -35,7 +35,7 @@ xgboost_metrics.insert(0, 'model_id', ['xgboost_core', 'xgboost_expanded', 'tune
 #Combines all metric tables into one
 all_metrics = pd.concat([baselines, random_forest_metrics, xgboost_metrics], ignore_index=True)
 all_metrics[['accuracy','high_severity_recall', 'macro_f1']] = all_metrics[['accuracy','high_severity_recall', 'macro_f1']].round(4)
-all_metrics.drop(columns=['configuration', 'train_rows', 'n_estimators', 'feature_set', 'max_depth', 'learning_rate', 'subsample', 'min_samples_leaf', 'class_weight', 'validation_rows', 'predicted_class', 'model', 'iterations', 'C'], inplace=True)
+all_metrics.drop(columns=['configuration', 'train_rows', 'n_estimators', 'feature_set', 'max_depth', 'learning_rate', 'subsample', 'min_samples_leaf', 'class_weight', 'validation_rows', 'predicted_class', 'model', 'iterations', 'C', 'learning_rate', 'subsample'], inplace=True)
 all_metrics = all_metrics.sort_values(by="macro_f1", ascending=False)
 
 #Converts decimals into percentages
