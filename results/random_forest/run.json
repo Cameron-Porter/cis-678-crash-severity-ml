@@ -1,0 +1,106 @@
+{
+  "evaluation_year": 2023,
+  "exclusions": {
+    "core": {
+      "train": {
+        "eligible_rows": 142702,
+        "excluded_unknown": 20198,
+        "input_rows": 162900
+      },
+      "validation": {
+        "eligible_rows": 42156,
+        "excluded_unknown": 7947,
+        "input_rows": 50103
+      }
+    },
+    "expanded": {
+      "train": {
+        "eligible_rows": 142702,
+        "excluded_unknown": 20198,
+        "input_rows": 162900
+      },
+      "validation": {
+        "eligible_rows": 42156,
+        "excluded_unknown": 7947,
+        "input_rows": 50103
+      }
+    }
+  },
+  "feature_metadata_sha256": {
+    "core": "a23d7bea8231dcb0cb5509dff4d8aeeb89da5a06d9797557ed24622eaafb8b43",
+    "expanded": "359083f88edf7863ae0cbf6d76c76aa3bdece5a3126d62dd6a22e5f1b943f35f"
+  },
+  "fit_years": [
+    2020,
+    2021,
+    2022
+  ],
+  "labels": [
+    "low",
+    "moderate",
+    "high"
+  ],
+  "model": "RandomForestClassifier",
+  "parameters": {
+    "core": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "expanded": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "prediction_hashes": {
+    "data/processed/predictions/random_forest/core_validation.csv": "86f5b4ea45d08f164d34553a1592315b0f4ab8d5fc84c04fa4d062f4d25632af",
+    "data/processed/predictions/random_forest/expanded_validation.csv": "2059ecde95bf13628dec256bb7ce60bb411b7929276bc2fa2bc4f303d9430b1b"
+  },
+  "sample_weight": null,
+  "source_hashes": {
+    "src/evaluation/evaluate.py": "b51900cd6c30d9709d8735e4bfed7d6ff105c7e6b217b4475d2ebcfea3697a73",
+    "src/models/data.py": "6e5400245fce531c4b7bcaa0ba96c0ef3166de7396e16efdf9584ba090c89ab7",
+    "src/models/random_forest.py": "c6f20de2f5ad2f655aade1bb1daf7f06008c2b98515fca643f4bf7186efcaecc"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "python": "3.12.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1"
+  },
+  "zero_division": 0
+}

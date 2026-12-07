@@ -1,0 +1,5 @@
+accuracy,macro_f1,high_severity_recall,configuration,train_rows,test_rows,predicted_class,model_id,iterations,C,class_weight
+0.6505595938617745,0.26276324558092284,0.0,core,184858,43335,moderate,majority,,,
+0.6505595938617745,0.26276324558092284,0.0,expanded,184858,43335,moderate,majority,,,
+0.3479866158993885,0.3454912184793751,0.5145026575550493,core,184858,43335,,tuned_logistic_regression,64.0,0.01,balanced
+0.3941848390446521,0.3891013613782113,0.5322703113135915,expanded,184858,43335,,tuned_logistic_regression,88.0,1.0,balanced

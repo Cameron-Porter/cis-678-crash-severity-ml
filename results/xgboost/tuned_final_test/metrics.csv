@@ -1,0 +1,3 @@
+accuracy,macro_f1,high_severity_recall,configuration,model_id,train_rows,test_rows,n_estimators,max_depth,learning_rate,subsample,colsample_bytree,min_child_weight
+0.6502365293642552,0.28002666595138664,0.015034168564920273,core,tuned_xgboost,184858,43335,100,9,0.1,1.0,1.0,
+0.6534440983039114,0.3495507097166885,0.05634016704631739,expanded,tuned_xgboost,184858,43335,100,9,0.1,1.0,1.0,

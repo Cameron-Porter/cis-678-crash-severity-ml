@@ -1,0 +1,3 @@
+accuracy,macro_f1,high_severity_recall,configuration,train_rows,test_rows,iterations,C,class_weight,model_id
+0.3479866158993885,0.3454912184793751,0.5145026575550493,core,184858,43335,64,0.01,balanced,tuned_logistic_regression
+0.3941848390446521,0.3891013613782113,0.5322703113135915,expanded,184858,43335,88,1.0,balanced,tuned_logistic_regression

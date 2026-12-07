@@ -1,0 +1,55 @@
+{
+  "development_rows": {
+    "core": 184858,
+    "expanded": 184858
+  },
+  "evaluation_year": 2024,
+  "fit_years": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "labels": [
+    "low",
+    "moderate",
+    "high"
+  ],
+  "model": "LogisticRegression",
+  "parameters": {
+    "C": 0.01,
+    "class_weight": "balanced",
+    "max_iter": 1000,
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001
+  },
+  "prediction_hashes": {
+    "data/processed/predictions/logistic_regression/final_test/core_test.csv": "23d13e058772c2e7cccc79a07e5608795ecf780461ac6901ac261bfd1a5c791e",
+    "data/processed/predictions/logistic_regression/final_test/expanded_test.csv": "bfe026a4167bf0a1448cb2f09242e653fb1af13056a0f49674c64dbde8a3f835"
+  },
+  "sklearn": "1.9.1",
+  "source_hashes": {
+    "src/evaluation/evaluate.py": "b51900cd6c30d9709d8735e4bfed7d6ff105c7e6b217b4475d2ebcfea3697a73",
+    "src/evaluation/testing_models.py": "e52f581949f5e2b7f51059d684e4c6dac641365c50d8efbe78a5a7bdb5e6eca3",
+    "src/features/preprocessing.py": "ca53aa966712a1e13bcfbfd6d54351ba687c4cc02e615f93331e2273768d508c",
+    "src/models/logistic_regression.py": "ce71d734e9093d3a63b98700be58610dd5c0e5b5a7207e876832188d98a86fd2"
+  },
+  "test_exclusions": {
+    "core": {
+      "eligible_rows": 43335,
+      "excluded_unknown": 8323,
+      "input_rows": 51658
+    },
+    "expanded": {
+      "eligible_rows": 43335,
+      "excluded_unknown": 8323,
+      "input_rows": 51658
+    }
+  },
+  "test_rows": {
+    "core": 43335,
+    "expanded": 43335
+  },
+  "zero_division": 0
+}

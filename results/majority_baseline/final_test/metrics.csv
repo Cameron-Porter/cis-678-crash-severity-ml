@@ -1,0 +1,3 @@
+accuracy,macro_f1,high_severity_recall,configuration,train_rows,test_rows,predicted_class,model_id
+0.6505595938617745,0.26276324558092284,0.0,core,184858,43335,moderate,majority
+0.6505595938617745,0.26276324558092284,0.0,expanded,184858,43335,moderate,majority
